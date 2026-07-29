@@ -1,0 +1,918 @@
+{
+  "common": {
+    "appName": "QR Hunt",
+    "loading": "加载中…",
+    "error": "错误",
+    "success": "成功",
+    "cancel": "取消",
+    "save": "保存",
+    "saving": "保存中…",
+    "delete": "删除",
+    "deleting": "删除中…",
+    "edit": "编辑",
+    "back": "返回",
+    "next": "下一步",
+    "submit": "提交",
+    "close": "关闭",
+    "yes": "是",
+    "no": "否",
+    "ok": "确定",
+    "retry": "重试",
+    "points": "分",
+    "team": "队伍",
+    "teams": "队伍",
+    "game": "游戏",
+    "player": "玩家",
+    "admin": "管理员",
+    "unknown": "未知",
+    "status": {
+      "draft": "草稿",
+      "pending": "待开始",
+      "active": "进行中",
+      "completed": "已结束"
+    },
+    "footer": {
+      "selfHostable": "可自托管",
+      "openSource": "开源",
+      "privacyFocused": "注重隐私"
+    }
+  },
+  "pages": {
+    "home": {
+      "meta": {
+        "title": "QR Hunt - 二维码寻宝平台",
+        "description": "为团建、活动和派对创建精彩的二维码寻宝游戏。实时排行榜、即时计分、轻松搭建。"
+      },
+      "hero": {
+        "title": "将任何空间变成一场",
+        "titleHighlight": "冒险",
+        "subtitle": "为团建、活动、派对和教育场景创建精彩的二维码寻宝游戏。观看各队实时比拼，即时计分与实时排行榜。",
+        "joinGame": "加入游戏",
+        "createHunt": "创建寻宝"
+      },
+      "playerExperience": {
+        "title": "玩家体验",
+        "subtitle": "各队争相寻找散落各处的隐藏二维码。每一次扫描都会揭示指向下一个地点的线索。最先找全二维码的队伍获胜！",
+        "steps": {
+          "join": {
+            "title": "1. 加入游戏",
+            "description": "打开链接，输入 6 位队伍码，即可开始游戏！"
+          },
+          "clue": {
+            "title": "2. 阅读线索",
+            "description": "「在中央广场喷泉旁找到那棵老橡树……」"
+          },
+          "hunt": {
+            "title": "3. 寻找与发现",
+            "description": "齐心协力、探索区域，找到隐藏的二维码！"
+          },
+          "scan": {
+            "title": "4. 扫描并得分！",
+            "description": "扫描二维码，获得积分，并揭示下一条线索！"
+          }
+        },
+        "repeat": "循环直到胜利！"
+      },
+      "howItWorks": {
+        "title": "运作方式",
+        "steps": {
+          "create": {
+            "title": "1. 创建二维码",
+            "description": "用线索、谜语和挑战设计你的寻宝。为每个打卡点生成专属二维码。"
+          },
+          "invite": {
+            "title": "2. 邀请队伍",
+            "description": "创建队伍并分享专属码。玩家用手机即可即时加入——无需下载 App。"
+          },
+          "hunt": {
+            "title": "3. 寻找并扫描",
+            "description": "各队循着线索寻找二维码。每次扫描都会揭示下一条线索，引导他们前往下一个地点。"
+          },
+          "leaderboard": {
+            "title": "4. 实时排行榜",
+            "description": "实时观看竞争过程。队伍找到线索、获得积分时即时更新。"
+          }
+        }
+      },
+      "perfectFor": {
+        "title": "适合场景",
+        "items": {
+          "teamBuilding": {
+            "title": "团队建设",
+            "description": "用互动挑战吸引员工参与"
+          },
+          "parties": {
+            "title": "派对与活动",
+            "description": "让任何庆祝更难忘"
+          },
+          "education": {
+            "title": "教育",
+            "description": "用互动任务让学习游戏化"
+          },
+          "camps": {
+            "title": "营地与拓展",
+            "description": "通过引导式寻宝探索户外空间"
+          },
+          "museums": {
+            "title": "博物馆与导览",
+            "description": "打造引人入胜的自助体验"
+          },
+          "weddings": {
+            "title": "婚礼",
+            "description": "为宾客准备的趣味活动"
+          }
+        }
+      },
+      "features": {
+        "title": "你所需的一切",
+        "list": [
+          "基于线索的导航引导各队找到每个二维码",
+          "带实时更新的排行榜",
+          "含队伍计时图表的成绩分析",
+          "带实时队伍在线状态检测的等候室",
+          "队伍与组织者之间的内置聊天",
+          "可自定义 logo 的二维码生成器",
+          "多媒体线索（图片、视频、音频）",
+          "可安装的 PWA——适配任何设备",
+          "可自托管——你的数据保持私密"
+        ],
+        "mockup": {
+          "teamName": "Alpha 队",
+          "nextClue": "下一条线索",
+          "clueTitle": "隐秘花园",
+          "clueHint": "在树荫下玫瑰盛开之处寻找……",
+          "adminHint": "管理员：需要提示吗？",
+          "scanButton": "扫描二维码"
+        }
+      },
+      "cta": {
+        "title": "准备好开始你的寻宝了吗？",
+        "subtitle": "几分钟即可创建你的第一个寻宝游戏。无需信用卡。"
+      },
+      "screenshots": {
+        "title": "实际操作一览",
+        "subtitle": "美观的移动优先体验，在任何设备上无缝运行",
+        "items": {
+          "scan": {
+            "title": "二维码扫描器",
+            "description": "将摄像头对准任意二维码。即时识别并带有视觉反馈。"
+          },
+          "clue": {
+            "title": "线索展示",
+            "description": "精美的线索卡片，支持文字、图片、视频和音频。"
+          },
+          "progress": {
+            "title": "进度追踪",
+            "description": "见证你的旅程展开。追踪已找到的二维码和获得的积分。"
+          },
+          "leaderboard": {
+            "title": "实时排行榜",
+            "description": "队伍找到线索时，排名实时即时更新。"
+          },
+          "chat": {
+            "title": "队伍聊天",
+            "description": "向组织者发消息求助，或与队友协调。"
+          },
+          "resume": {
+            "title": "继续游戏",
+            "description": "随时跳回。进度始终已保存。"
+          }
+        },
+        "features": {
+          "darkMode": "深色模式",
+          "mobile": "移动优先",
+          "realtime": "实时更新"
+        }
+      }
+    },
+    "join": {
+      "meta": {
+        "title": "加入游戏 - QR Hunt"
+      },
+      "title": "加入游戏",
+      "subtitle": "输入游戏 ID 和队伍码开始游戏",
+      "checkingSession": "正在检查会话…",
+      "welcomeBack": "欢迎回来！",
+      "alreadyLoggedIn": "你已登录某个游戏",
+      "resumeGame": "继续游戏",
+      "joinDifferent": "加入其他游戏",
+      "joinDifferentWarning": "加入其他游戏将注销你当前的会话",
+      "form": {
+        "gameId": "游戏 ID",
+        "gameIdPlaceholder": "例如：summer-hunt-2024",
+        "teamCode": "队伍码",
+        "teamCodeHint": "你的队伍码由游戏组织者提供",
+        "joinButton": "加入游戏",
+        "joining": "正在加入…"
+      },
+      "errors": {
+        "gameIdRequired": "游戏 ID 必填",
+        "teamCodeLength": "队伍码必须为 6 个字符",
+        "connectionFailed": "无法连接到服务器",
+        "joinFailed": "加入游戏失败"
+      },
+      "backToHome": "返回首页"
+    },
+    "play": {
+      "meta": {
+        "title": "游戏 - {{gameName}}"
+      },
+      "loading": "正在加载游戏…",
+      "processingQR": "正在处理二维码…",
+      "tabs": {
+        "clue": "线索",
+        "scan": "扫描",
+        "progress": "进度",
+        "team": "队伍",
+        "chat": "聊天"
+      },
+      "victory": {
+        "title": "胜利！",
+        "congratulations": "恭喜，{{teamName}}！",
+        "finishedFirst": "你第一个完成！",
+        "qrCodes": "二维码",
+        "totalPoints": "总积分"
+      },
+      "gameComplete": {
+        "title": "游戏结束",
+        "wellPlayed": "玩得不错，{{teamName}}！"
+      },
+      "viewLeaderboard": "查看排行榜",
+      "feedback": {
+        "leave": "留下反馈",
+        "update": "更新反馈",
+        "title": "为你的体验评分",
+        "placeholder": "分享你的想法（可选）",
+        "submitting": "正在提交…",
+        "updateBtn": "更新",
+        "submitBtn": "提交",
+        "thanks": "感谢你的反馈！",
+        "updated": "反馈已更新！",
+        "selectRating": "请选择评分",
+        "failed": "提交反馈失败",
+        "helpUs": "帮助我们改进游戏体验"
+      },
+      "offline": {
+        "indicator": "你已离线——显示缓存数据",
+        "pending": "{{count}} 条待同步",
+        "syncing": "正在同步待处理的扫描…",
+        "cached": "你已离线。显示缓存数据。"
+      },
+      "points": "积分",
+      "clueTab": {
+        "startingClue": "起始线索",
+        "nextClue": "下一条线索",
+        "tryAnother": "换一个",
+        "scanQRCode": "扫描二维码",
+        "pointAtCamera": "将摄像头对准二维码",
+        "readyToBegin": "准备好开始了吗？",
+        "scanFirstQR": "扫描你的第一个二维码以开始寻宝！",
+        "openScanner": "打开扫描器",
+        "qrCodesFound": "已找到二维码",
+        "moreToFind": "还需寻找 {{count}} 个！",
+        "allFoundFinish": "全部找到！扫描终点以完成！",
+        "gotNewClue": "获得新线索！",
+        "failedNewClue": "获取新线索失败"
+      },
+      "hints": {
+        "needHint": "需要提示？",
+        "pointsCost": "-{{points}} 分",
+        "hintRevealed": "提示已揭示！-{{points}} 分",
+        "failedHint": "获取提示失败",
+        "requestTitle": "请求提示？",
+        "cannotUndo": "此操作无法撤销",
+        "pointsPenalty": "扣分",
+        "costExplanation": "使用此提示将扣除你 {{points}} 分（本线索价值的一半）。",
+        "revealHint": "揭示提示"
+      },
+      "progressTab": {
+        "yourProgress": "你的进度",
+        "qrCodesFound": "已找到二维码",
+        "moreToFind": "还需寻找 {{count}} 个！",
+        "allFoundFinish": "全部找到！扫描终点以完成！",
+        "yourJourney": "你的旅程",
+        "noQRCodesYet": "尚未扫描任何二维码",
+        "startHunt": "扫描你的第一个二维码开始寻宝！"
+      },
+      "teamTab": {
+        "inviteTeammates": "邀请队友",
+        "shareDetails": "分享以下信息，队友即可加入你的队伍",
+        "gameId": "游戏 ID",
+        "teamCode": "队伍码",
+        "shareInviteLink": "分享邀请链接",
+        "copyLink": "复制链接",
+        "copied": "已复制！",
+        "signOut": "退出登录",
+        "feedback": "反馈",
+        "feedbackDescription": "帮助我们改进游戏体验"
+      },
+      "viewCurrentClue": "查看当前线索",
+      "scanQRCode": "扫描二维码",
+      "clue": "线索",
+      "noClue": "暂无可用线索",
+      "nextClue": "下一条线索",
+      "completed": "已完成！",
+      "allNodesFound": "你已找到所有打卡点！",
+      "score": "得分",
+      "progress": "进度",
+      "found": "已找到",
+      "hint": "提示",
+      "showHint": "显示提示",
+      "hintUsed": "已使用提示",
+      "noHintAvailable": "此线索无可用提示",
+      "alreadyScanned": "已扫描！",
+      "invalidQRCode": "无效的二维码",
+      "wrongNode": "错误的打卡点——继续寻找！",
+      "nodeFound": "找到打卡点！",
+      "pointsEarned": "+{{points}} 分",
+      "gameNotActive": "该游戏尚未开始",
+      "gameCompleted": "该游戏已结束",
+      "notAuthenticated": "请先加入游戏",
+      "copiedToClipboard": "已复制到剪贴板！",
+      "failedToCopy": "复制失败",
+      "syncedScans": "已同步待处理的扫描！",
+      "gameNotFound": "未找到游戏",
+      "failedToLoad": "加载游戏数据失败"
+    },
+    "leaderboard": {
+      "meta": {
+        "title": "排行榜 - {{gameName}}"
+      },
+      "title": "排行榜",
+      "noTeams": "还没有队伍",
+      "noTeamsDescription": "一旦队伍开始扫描二维码，它们就会显示在这里。",
+      "rank": "排名",
+      "teamName": "队伍",
+      "score": "得分",
+      "progress": "进度",
+      "lastScan": "最近扫描",
+      "you": "你",
+      "live": "实时更新",
+      "finished": "已完成！",
+      "notStarted": "未开始",
+      "clues": "线索",
+      "teamFeedback": "队伍反馈",
+      "average": "平均",
+      "review": "条评价",
+      "reviews": "条评价",
+      "lastUpdated": "最近更新",
+      "realTime": "实时",
+      "refreshing": "刷新中…",
+      "refresh": "刷新",
+      "feedbackTitle": "你的体验如何？",
+      "feedbackPlaceholder": "分享你的想法…",
+      "sendFeedback": "发送反馈",
+      "feedbackSent": "感谢你的反馈！",
+      "rankUp": "排名上升！",
+      "rankDown": "排名下降",
+      "performance": "表现",
+      "noPerformanceData": "暂无表现数据",
+      "noPerformanceDataDescription": "一旦队伍开始扫描线索，表现图表就会显示。",
+      "timePerClue": "每题耗时",
+      "totalTime": "总耗时",
+      "noScansYet": "尚未记录扫描。一旦队伍开始扫描线索，图表就会出现。",
+      "noCluesFound": "尚未找到任何线索。",
+      "noTimesRecorded": "尚未记录时间。"
+    },
+    "admin": {
+      "meta": {
+        "title": "管理后台 - QR Hunt"
+      },
+      "title": "管理后台",
+      "login": {
+        "title": "管理员登录",
+        "subtitle": "输入管理员码以继续",
+        "label": "管理员码",
+        "placeholder": "输入管理员码",
+        "signingIn": "登录中…",
+        "signIn": "登录",
+        "backToHome": "← 返回首页"
+      },
+      "nav": {
+        "dashboard": "仪表盘",
+        "games": "游戏",
+        "signOut": "退出登录"
+      },
+      "dashboard": {
+        "title": "仪表盘",
+        "createGame": "创建游戏",
+        "importing": "导入中…",
+        "import": "导入",
+        "stats": {
+          "totalGames": "游戏总数",
+          "activeGames": "进行中的游戏",
+          "completed": "已结束"
+        },
+        "recentGames": "最近的游戏",
+        "noGamesYet": "还没有游戏。创建你的第一个游戏开始吧！",
+        "table": {
+          "name": "名称",
+          "slug": "Slug",
+          "status": "状态",
+          "created": "创建时间"
+        },
+        "manage": "管理",
+        "viewAllGames": "查看全部游戏 →",
+        "confirmDelete": "确定要删除「{{name}}」吗？此操作无法撤销。",
+        "confirmOverwrite": "Slug 为「{{slug}}」的游戏已存在。是否覆盖？",
+        "confirmImport": "导入游戏「{{name}}」，Slug 为「{{slug}}」？",
+        "importFailed": "导入失败：{{error}}",
+        "deleteFailed": "删除失败：{{error}}",
+        "failedToRead": "读取文件失败：{{error}}"
+      },
+      "games": {
+        "title": "游戏",
+        "create": "创建游戏",
+        "noGames": "还没有游戏。创建你的第一个寻宝！",
+        "manage": "管理",
+        "viewLeaderboard": "查看排行榜",
+        "teamsCount": "{{count}} 支队伍",
+        "nodesCount": "{{count}} 个打卡点"
+      },
+      "gamesList": {
+        "title": "游戏",
+        "createGame": "创建游戏",
+        "importing": "导入中…",
+        "import": "导入",
+        "searchPlaceholder": "按名称或 Slug 搜索…",
+        "filters": {
+          "allStatus": "全部状态",
+          "draft": "草稿",
+          "active": "进行中",
+          "completed": "已结束"
+        },
+        "empty": {
+          "noGames": "还没有游戏。",
+          "noMatches": "没有符合筛选条件的游戏。",
+          "createFirst": "创建你的第一个游戏"
+        },
+        "table": {
+          "name": "名称",
+          "slug": "Slug",
+          "status": "状态",
+          "created": "创建时间"
+        },
+        "actions": {
+          "manage": "管理",
+          "leaderboard": "排行榜",
+          "delete": "删除游戏"
+        },
+        "confirm": {
+          "overwrite": "Slug 为「{{slug}}」的游戏已存在。是否覆盖？",
+          "import": "导入游戏「{{name}}」，Slug 为「{{slug}}」？",
+          "delete": "确定要删除「{{name}}」吗？此操作无法撤销。"
+        },
+        "errors": {
+          "importFailed": "导入失败：{{error}}",
+          "deleteFailed": "删除失败：{{error}}",
+          "readFailed": "读取文件失败：{{error}}"
+        }
+      },
+      "deleteGameModal": {
+        "title": "删除游戏",
+        "subtitle": "此操作无法撤销",
+        "description": "这将永久删除「{{name}}」以及所有关联数据，包括：",
+        "items": {
+          "nodes": "所有节点和二维码",
+          "edges": "所有边/连接",
+          "teams": "所有队伍及其进度",
+          "history": "所有扫描历史和聊天消息"
+        },
+        "confirmLabel": "请输入「{{name}}」以确认：",
+        "confirmPlaceholder": "输入游戏名称",
+        "cancel": "取消",
+        "deleting": "删除中…",
+        "deleteForever": "永久删除"
+      },
+      "newGame": {
+        "meta": {
+          "title": "创建游戏 - QR Hunt 管理后台"
+        },
+        "backToGames": "← 返回游戏列表",
+        "title": "创建新游戏",
+        "form": {
+          "gameName": "游戏名称",
+          "gameNamePlaceholder": "例如：夏日节庆寻宝",
+          "urlSlug": "URL Slug",
+          "urlSlugPlaceholder": "例如：summer-2024",
+          "urlSlugHelp": "仅限小写字母、数字和连字符。用于 URL。",
+          "rankingMode": "排名方式",
+          "rankingModes": {
+            "points": "按积分（最快的队伍获得更多积分）",
+            "nodes": "按找到的节点数（找到最多线索者获胜）",
+            "time": "按用时（总用时最短者获胜）"
+          },
+          "logoUrl": "游戏 Logo URL",
+          "logoUrlOptional": "（可选）",
+          "logoUrlPlaceholder": "https://example.com/logo.png",
+          "logoUrlHelp": "Logo 将作为二维码的默认图。稍后可更改。"
+        },
+        "buttons": {
+          "creating": "创建中…",
+          "createGame": "创建游戏",
+          "cancel": "取消"
+        },
+        "errors": {
+          "nameRequired": "名称必填",
+          "slugRequired": "Slug 必填",
+          "createFailed": "创建游戏失败",
+          "connectionFailed": "无法连接到服务器"
+        }
+      },
+      "gameEditor": {
+        "title": "编辑游戏",
+        "backToGames": "← 返回游戏列表",
+        "openGame": "打开游戏",
+        "startGame": "开始游戏",
+        "activateGame": "激活游戏",
+        "completeGame": "结束游戏",
+        "viewLeaderboard": "查看排行榜",
+        "activationWarning": {
+          "title": "游戏尚无法激活。请确保：",
+          "needsNodes": "至少存在一个节点",
+          "needsStartNode": "至少有一个节点被标记为起始节点",
+          "needsEndNode": "至少有一个节点被标记为终点节点"
+        },
+        "tabs": {
+          "nodes": "节点",
+          "edges": "边",
+          "teams": "队伍",
+          "qrcodes": "二维码",
+          "feedback": "反馈",
+          "analytics": "分析",
+          "settings": "设置"
+        },
+        "nodeBadges": {
+          "start": "起始",
+          "end": "终点",
+          "hint": "提示"
+        },
+        "filters": {
+          "filterByTitle": "按标题筛选…",
+          "allStatus": "全部状态",
+          "activated": "已激活",
+          "notActivated": "未激活",
+          "nodesCount": "{{filtered}} / {{total}} 个节点",
+          "qrCodesCount": "{{filtered}} / {{total}} 个二维码"
+        },
+        "nodes": {
+          "title": "打卡点",
+          "tableHeaders": {
+            "title": "标题",
+            "key": "键",
+            "type": "类型",
+            "pts": "分",
+            "activated": "已激活"
+          },
+          "noNodes": "还没有节点。添加你的第一个节点。",
+          "addNode": "添加节点",
+          "editNode": "编辑节点",
+          "form": {
+            "title": "标题",
+            "content": "内容",
+            "contentType": "内容类型",
+            "contentTypes": {
+              "text": "文本",
+              "image": "图片",
+              "video": "视频",
+              "audio": "音频",
+              "link": "链接"
+            },
+            "mediaUrl": "媒体 URL",
+            "mediaUrlOptional": "（可选）",
+            "points": "积分",
+            "hint": "提示",
+            "hintHelp": "（可选，消耗一半积分）",
+            "hintPlaceholder": "玩家可请求的提示，消耗一半积分……",
+            "adminComment": "管理员备注",
+            "adminCommentHelp": "（仅管理员可见）",
+            "adminCommentPlaceholder": "关于此节点的内部笔记……",
+            "passwordRequired": "需要密码",
+            "password": "密码",
+            "passwordPlaceholder": "（留空以保留当前）",
+            "startNode": "起始节点",
+            "endNode": "终点节点"
+          },
+          "buttons": {
+            "preview": "预览",
+            "edit": "编辑",
+            "delete": "删除",
+            "add": "添加节点",
+            "update": "更新节点",
+            "cancel": "取消",
+            "clear": "清除"
+          },
+          "activation": {
+            "clickToDeactivate": "点击停用",
+            "clickToActivate": "点击激活"
+          }
+        },
+        "edges": {
+          "tableHeaders": {
+            "from": "从",
+            "to": "到"
+          },
+          "noEdges": "还没有边。连接你的节点。",
+          "addEdge": "添加边",
+          "editEdge": "编辑边",
+          "unknown": "未知",
+          "randomModeInfo": "此游戏已启用随机模式。随机模式下不使用边——每队会从未访问的节点中随机获得下一条线索。",
+          "form": {
+            "fromNode": "从节点",
+            "toNode": "到节点",
+            "select": "选择…"
+          },
+          "buttons": {
+            "edit": "编辑",
+            "delete": "删除",
+            "add": "添加边",
+            "update": "更新边",
+            "cancel": "取消",
+            "clear": "清除"
+          }
+        },
+        "teams": {
+          "title": "队伍",
+          "tableHeaders": {
+            "team": "队伍",
+            "code": "码",
+            "startNode": "起始节点"
+          },
+          "noTeams": "还没有队伍。创建队伍码。",
+          "default": "默认",
+          "defaultOption": "默认（任意起始节点）",
+          "addTeam": "添加队伍",
+          "editTeam": "编辑队伍",
+          "form": {
+            "teamName": "队伍名称",
+            "startNode": "起始节点",
+            "logoUrl": "Logo URL",
+            "logoPlaceholder": "https://example.com/logo.png"
+          },
+          "buttons": {
+            "share": "分享",
+            "edit": "编辑",
+            "delete": "删除",
+            "addTeam": "添加队伍",
+            "updateTeam": "更新队伍",
+            "cancel": "取消"
+          }
+        },
+        "qrcodes": {
+          "title": "二维码",
+          "description": "为每个节点生成、自定义并下载二维码。",
+          "downloadAll": "下载全部（ZIP）",
+          "scanToIdentify": "扫描以识别 / 激活",
+          "filterByTitle": "按标题筛选…",
+          "allStatus": "全部状态",
+          "activated": "已激活",
+          "notActivated": "未激活",
+          "count": "{{filtered}} / {{total}} 个二维码",
+          "tableHeaders": {
+            "node": "节点",
+            "url": "URL",
+            "activated": "已激活"
+          },
+          "noQRCodes": "没有符合当前筛选条件的二维码。",
+          "buttons": {
+            "generateQR": "生成二维码",
+            "copyUrl": "复制 URL"
+          },
+          "activation": {
+            "clickToDeactivate": "点击停用",
+            "clickToActivate": "点击激活"
+          },
+          "messages": {
+            "urlCopied": "URL 已复制到剪贴板！",
+            "copyFailed": "复制 URL 失败",
+            "downloaded": "已下载 {{count}} 个二维码",
+            "downloadFailed": "下载二维码失败",
+            "noQRToDownload": "没有可下载的二维码"
+          }
+        },
+        "feedback": {
+          "title": "队伍反馈",
+          "description": "查看队伍在游戏期间或之后提交的反馈。",
+          "loading": "加载反馈中…",
+          "noFeedback": "还没有反馈。",
+          "noFeedbackHelp": "队伍可以在游戏期间或之后提交反馈。",
+          "review": "条评价",
+          "reviews": "条评价",
+          "delete": "删除",
+          "deleteFeedback": "删除反馈",
+          "deleted": "已删除「{{teamName}}」的反馈",
+          "deleteFailed": "删除反馈失败"
+        },
+        "analytics": {
+          "loading": "加载分析中…",
+          "noData": "暂无分析数据",
+          "noDataDescription": "一旦队伍开始扫描线索，分析数据就会出现。",
+          "teamsWithScans": "有扫描记录的队伍",
+          "finishedTeams": "已完成的队伍",
+          "avgCompletionTime": "平均完成时间",
+          "bottlenecks": "瓶颈线索（最慢）",
+          "avgLabel": "平均：",
+          "teamPerformance": "队伍表现",
+          "tableHeaders": {
+            "rank": "排名",
+            "team": "队伍",
+            "cluesFound": "找到的线索",
+            "totalTime": "总用时",
+            "status": "状态"
+          },
+          "finished": "已完成",
+          "inProgress": "进行中",
+          "noTeamsScanned": "还没有队伍扫描任何线索。",
+          "timePerClue": "每题耗时",
+          "timePerClueDescription": "队伍寻找每个线索所花费的平均时间",
+          "clueTableHeaders": {
+            "clue": "线索",
+            "avgTime": "平均时间",
+            "fastest": "最快",
+            "slowest": "最慢",
+            "completions": "完成次数"
+          },
+          "noCluesScanned": "还没有线索被扫描。",
+          "na": "N/A"
+        },
+        "settings": {
+          "rankingModeDescription": "选择队伍在排行榜上的排名方式。",
+          "gameStatus": {
+            "title": "游戏状态",
+            "description": "控制游戏当前的状态。",
+            "changeStatus": "更改游戏状态：",
+            "completeSetup": "请先完成上方的设置清单，再激活游戏。",
+            "completeSetupFirst": "请先完成设置要求",
+            "draft": {
+              "label": "草稿",
+              "description": "游戏正在搭建中，尚不可玩。"
+            },
+            "pending": {
+              "label": "待开始",
+              "description": "队伍可以加入并在等候室等待。"
+            },
+            "active": {
+              "label": "进行中",
+              "description": "游戏已上线！队伍可以开始玩。"
+            },
+            "completed": {
+              "label": "已结束",
+              "description": "游戏已结束。结果已确定。"
+            }
+          },
+          "clueOrder": {
+            "title": "线索顺序模式",
+            "description": "控制队伍扫描二维码后如何获得下一条线索。",
+            "randomMode": "随机模式",
+            "randomModeDescription": "启用后，每队会从未访问的节点中随机获得下一条线索，而不是遵循预定义的边。这将为每队创造独特路径。",
+            "saveSetting": "保存设置",
+            "saving": "保存中…"
+          },
+          "gameLogo": {
+            "title": "游戏 Logo",
+            "description": "为你的游戏设置 Logo。这将作为二维码的默认 Logo。",
+            "logoUrl": "Logo URL",
+            "saveLogo": "保存 Logo"
+          },
+          "exportImport": {
+            "title": "导出 / 导入",
+            "description": "将游戏数据导出为 JSON 文件，或从之前的导出导入，以覆盖设置、节点、边和队伍。",
+            "exportGame": "导出游戏",
+            "importOverwrite": "导入并覆盖",
+            "confirmOverwrite": "这将用「{{name}}」中的数据覆盖所有节点、边和队伍。继续？",
+            "importSuccess": "导入成功！页面将刷新。",
+            "importFailed": "导入失败：{{error}}",
+            "readFailed": "读取文件失败：{{error}}",
+            "csvTitle": "CSV 导入",
+            "csvDescription": "从 CSV 文件导入节点和边。下载示例查看预期格式。",
+            "downloadExample": "下载 CSV 示例",
+            "importCsv": "导入 CSV",
+            "csvConfirmImport": "这将为你的游戏添加 {{nodes}} 个节点和 {{edges}} 条边。继续？",
+            "csvImportSuccess": "CSV 导入成功！添加了 {{nodes}} 个节点和 {{edges}} 条边。",
+            "csvParseError": "解析 CSV 失败：{{error}}",
+            "csvNoData": "CSV 文件中未找到有效数据"
+          },
+          "dangerZone": {
+            "title": "危险区域",
+            "description": "删除此游戏将永久移除所有节点、边、队伍和扫描数据。此操作无法撤销。",
+            "deleteGame": "删除游戏"
+          }
+        },
+        "preview": {
+          "title": "线索预览",
+          "clueContent": "线索内容",
+          "points": "+{{points}} 分",
+          "passwordRequired": "需要密码才能解锁此线索",
+          "hintAvailable": "可用提示（消耗 {{points}} 分）：",
+          "adminNote": "管理员备注：",
+          "close": "关闭",
+          "editNode": "编辑节点"
+        },
+        "deleteModal": {
+          "title": "删除游戏",
+          "subtitle": "此操作无法撤销",
+          "description": "这将永久删除 {{name}} 以及所有关联数据，包括：",
+          "items": {
+            "nodes": "全部 {{count}} 个节点和二维码",
+            "edges": "全部 {{count}} 条边",
+            "teams": "全部 {{count}} 支队伍及其进度",
+            "history": "所有扫描历史和聊天消息"
+          },
+          "confirmLabel": "请输入 {{name}} 以确认：",
+          "confirmPlaceholder": "输入游戏名称",
+          "cancel": "取消",
+          "deleteForever": "永久删除",
+          "deleting": "删除中…"
+        },
+        "toasts": {
+          "gameLogoUpdated": "游戏 Logo 已更新",
+          "gameStatusUpdated": "游戏状态已更新",
+          "gameOpened": "游戏已打开——队伍现在可以加入并等待",
+          "gameActivated": "游戏已成功激活",
+          "gameCompleted": "游戏已标记为完成",
+          "nodeCreated": "节点已创建",
+          "nodeUpdated": "节点已更新",
+          "nodeActivationUpdated": "节点激活状态已更新",
+          "edgeCreated": "边已创建",
+          "edgeUpdated": "边已更新",
+          "teamCreated": "队伍已创建",
+          "teamUpdated": "队伍已更新",
+          "randomModeUpdated": "随机模式已更新",
+          "rankingModeUpdated": "排名模式已更新",
+          "shareInfoCopied": "「{{teamName}}」的分享信息已复制！",
+          "copyFailed": "复制失败",
+          "deleteFailed": "删除 {{type}} 失败",
+          "deleteScheduled": "{{type}}「{{name}}」将在 20 秒后删除",
+          "deleteCancelled": "{{type}} 删除已取消"
+        }
+      }
+    }
+  },
+  "components": {
+    "waitingRoom": {
+      "waitingForGame": "等待游戏开始",
+      "yourTeam": "你的队伍",
+      "ready": "就绪",
+      "teamsReady": "就绪队伍",
+      "of": " / ",
+      "noTeamsYet": "还没有队伍加入",
+      "you": "你",
+      "connected": "已连接",
+      "connecting": "连接中…"
+    },
+    "gameCountdown": {
+      "go": "开始！"
+    },
+    "chat": {
+      "title": "聊天",
+      "teamChat": "队伍聊天",
+      "noMessages": "还没有消息",
+      "sendMessage": "向组织者发送消息",
+      "placeholder": "输入消息…",
+      "everyone": "所有人",
+      "specificTeam": "指定队伍",
+      "selectTeam": "选择队伍…",
+      "newMessage": "来自 {{sender}} 的新消息",
+      "sendFailed": "发送消息失败",
+      "notConfigured": "聊天未正确配置"
+    },
+    "installPrompt": {
+      "title": "安装 QR Hunt",
+      "addToHomeScreen": "添加到主屏幕以便快速访问",
+      "iosInstructions": "点击 {{icon}} 然后「添加到主屏幕」",
+      "install": "安装"
+    },
+    "qrScanner": {
+      "title": "扫描二维码",
+      "instruction": "将摄像头对准二维码",
+      "permissionDenied": "摄像头权限被拒绝",
+      "noCameraFound": "未找到摄像头",
+      "scanning": "扫描中…"
+    },
+    "clueDisplay": {
+      "currentClue": "当前线索",
+      "mediaLoading": "媒体加载中…",
+      "videoError": "无法加载视频"
+    },
+    "themeToggle": {
+      "light": "浅色模式",
+      "dark": "深色模式",
+      "system": "跟随系统"
+    },
+    "languageSelector": {
+      "title": "语言",
+      "languages": {
+        "en": "English",
+        "fr": "Français",
+        "pt": "Português",
+        "zh": "中文"
+      }
+    },
+    "toast": {
+      "close": "关闭"
+    },
+    "version": {
+      "version": "版本"
+    }
+  }
+}

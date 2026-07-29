@@ -12,6 +12,7 @@ const languageFlags: Record<Language, string> = {
   en: "🇺🇸",
   fr: "🇫🇷",
   pt: "🇵🇹",
+  zh: "🇨🇳",
 };
 
 export function LanguageSelector({ variant = "dropdown", showLabel = false }: LanguageSelectorProps) {

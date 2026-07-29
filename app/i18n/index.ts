@@ -1,25 +1,28 @@
 import en from "./en.json";
 import fr from "./fr.json";
 import pt from "./pt.json";
+import zh from "./zh.json";
 
-export type Language = "en" | "fr" | "pt";
+export type Language = "en" | "fr" | "pt" | "zh";
 
 export const languages: Record<Language, string> = {
   en: "English",
   fr: "Français",
   pt: "Português",
+  zh: "中文",
 };
 
 export const translations = {
   en,
   fr,
   pt,
+  zh,
 } as const;
 
 export type Translations = typeof en;
 
 export const defaultLanguage: Language = "en";
-export const supportedLanguages: Language[] = ["en", "fr", "pt"];
+export const supportedLanguages: Language[] = ["en", "fr", "pt", "zh"];
 
 /**
  * Detects the user's preferred language from browser settings
