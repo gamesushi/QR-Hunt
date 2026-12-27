@@ -14,6 +14,8 @@ declare global {
 }
 
 export interface UseQRScannerOptions {
+  /** Let the caller render localized feedback instead of the built-in toasts. */
+  silent?: boolean;
   /** Cooldown between scan attempts in milliseconds */
   scanCooldownMs?: number;
   /** Called when a QR code is successfully detected */
@@ -38,6 +40,7 @@ export interface UseQRScannerResult {
  * Handles camera initialization, QR detection, and cleanup.
  */
 export function useQRScanner({
+  silent = false,
   scanCooldownMs = QR_SCANNER.SCAN_COOLDOWN_MS,
   onScan,
   autoStart = false,
@@ -132,6 +135,7 @@ export function useQRScanner({
 
   /** Scanning loop using requestAnimationFrame */
   const scanQRCode = useCallback(() => {
+    if (!streamRef.current) return;
     const video = videoRef.current;
     const canvas = canvasRef.current;
 
@@ -209,7 +213,7 @@ export function useQRScanner({
     if (!window.isSecureContext) {
       const errorMsg = "Camera requires HTTPS. Please use a secure connection.";
       setCameraError(errorMsg);
-      toast.error(errorMsg);
+      if (!silent) toast.error(errorMsg);
       return;
     }
 
@@ -217,7 +221,7 @@ export function useQRScanner({
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       const errorMsg = "Camera not supported in this browser.";
       setCameraError(errorMsg);
-      toast.error(errorMsg);
+      if (!silent) toast.error(errorMsg);
       return;
     }
 
@@ -247,9 +251,9 @@ export function useQRScanner({
     } catch (err) {
       const errorMsg = getCameraErrorMessage(err);
       setCameraError(errorMsg);
-      toast.error(errorMsg);
+      if (!silent) toast.error(errorMsg);
     }
-  }, [toast]);
+  }, [toast, silent]);
 
   // Auto-start camera if enabled
   useEffect(() => {
@@ -275,22 +279,22 @@ export function useQRScanner({
       video.onloadedmetadata = () => {
         video.play()
           .then(() => {
-            toast.info("Scanner ready! Point at a QR code");
+            if (!silent) toast.info("Scanner ready! Point at a QR code");
             animationRef.current = requestAnimationFrame(scanQRCode);
           })
           .catch((err) => {
             console.error("Failed to play video:", err);
             setCameraError("Failed to start video playback");
-            toast.error("Failed to start video playback");
+            if (!silent) toast.error("Failed to start video playback");
           });
       };
 
       video.onerror = () => {
         setCameraError("Video failed to load");
-        toast.error("Video failed to load");
+        if (!silent) toast.error("Video failed to load");
       };
     }
-  }, [isScanning, scanQRCode, toast]);
+  }, [isScanning, scanQRCode, toast, silent]);
 
   return {
     videoRef,

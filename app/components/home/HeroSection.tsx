@@ -36,6 +36,12 @@ export function HeroSection() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-pop-in" style={{ animationDelay: "0.2s" }}>
+          <Link to="/studio" className="inline-flex items-center justify-center px-6 py-3 bg-amber-300 text-slate-900 font-bold rounded-xl hover:bg-amber-200">
+            场馆谜题工作台 · Studio
+          </Link>
+          <Link to="/city" className="inline-flex items-center justify-center px-6 py-3 bg-white text-slate-900 font-bold rounded-xl hover:bg-amber-200">
+            城市解谜 · 街歩き謎解き
+          </Link>
           <Link
             to="/join"
             className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white text-[var(--color-primary)] font-semibold rounded-xl hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-base sm:text-lg min-h-[3rem] sm:min-h-[3.5rem]"

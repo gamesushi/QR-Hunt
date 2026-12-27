@@ -6,8 +6,12 @@ import { feedbackRoutes } from "./routes/feedback.js";
 import { healthRoutes } from "./routes/health.js";
 import { leaderboardRoutes } from "./routes/leaderboard.js";
 import { scanRoutes } from "./routes/scan.js";
+import { cityRoutes } from "./routes/city.js";
+import { studioRoutes } from "./routes/studio.js";
 
 export async function registerApiRoutes(fastify: FastifyInstance) {
+  await fastify.register(studioRoutes, { prefix: "/studio" });
+  await fastify.register(cityRoutes, { prefix: "/city" });
   // Health check routes
   await fastify.register(healthRoutes, { prefix: "/health" });
 

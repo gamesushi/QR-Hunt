@@ -301,6 +301,44 @@ function getMigrations(): Migration[] {
         CREATE INDEX idx_games_status ON games(status);
       `,
     },
+    {
+      name: "city_001_races",
+      sql: `
+        CREATE TABLE city_players (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL UNIQUE,
+          password TEXT NOT NULL,
+          city TEXT
+        );
+        CREATE TABLE city_sessions (
+          token TEXT PRIMARY KEY,
+          player TEXT NOT NULL REFERENCES city_players(id) ON DELETE CASCADE,
+          expires INTEGER NOT NULL
+        );
+        CREATE TABLE city_races (
+          id TEXT PRIMARY KEY,
+          snapshot TEXT NOT NULL
+        );
+      `,
+    },
+    {
+      name: "studio_001_releases",
+      sql: `
+        CREATE TABLE venue_releases (
+          id TEXT PRIMARY KEY,
+          plan TEXT NOT NULL,
+          codes TEXT NOT NULL,
+          published INTEGER NOT NULL
+        );
+        CREATE TABLE venue_visits (
+          token TEXT PRIMARY KEY,
+          release TEXT NOT NULL REFERENCES venue_releases(id) ON DELETE CASCADE,
+          position INTEGER NOT NULL DEFAULT 0,
+          updated INTEGER NOT NULL
+        );
+        CREATE INDEX venue_visits_by_release ON venue_visits(release);
+      `,
+    },
   ];
 }
 

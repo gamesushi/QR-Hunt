@@ -1,0 +1,106 @@
+.cq .post {
+  max-width: 570px;
+  margin: 8px auto 30px;
+}
+.cq .post-sheet {
+  border-radius: 18px;
+  background: #fffefa;
+  box-shadow: 0 8px 32px #264e3910;
+  overflow: hidden;
+  border: 1px solid #d8e3da;
+}
+.post-art {
+  width: 100%;
+  display: block;
+}
+.post-body,
+.post-finish {
+  padding: clamp(17px, 4vw, 29px);
+}
+.cq .post-body small {
+  color: #15735c;
+  letter-spacing: 0.06em;
+  font-size: 14px;
+}
+.post-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 17px 0;
+}
+.post-strip > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 9px;
+  padding: 7px;
+  border: 1px dashed #b0bfb8;
+  color: #556960;
+  background: white;
+  font-size: 14px;
+}
+.post-strip b {
+  font-size: 22px;
+  line-height: 1.35;
+}
+.post-strip .active {
+  border: 2px solid #15735c;
+  color: #15735c;
+}
+.post-strip .stamped {
+  border-color: #c74725;
+  color: #ab381b;
+  background: #fff0de;
+}
+.post-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 4px;
+}
+.cq .post-options button {
+  font-size: 22px;
+  padding: 6px 15px;
+}
+.cq .post-note,
+.cq .post details {
+  font-size: 14px;
+}
+.cq .post-finish {
+  border-top: 6px solid #e65035;
+}
+.cq .post-finish h3 {
+  margin: 18px 0 24px;
+}
+.cq .post-invite {
+  margin-bottom: 28px;
+  border: 1px solid #e8cfb3;
+  border-radius: 18px;
+  padding: 20px 24px;
+  background: #fff0da;
+}
+.cq .post-invite small {
+  color: #9b351a;
+}
+.cq .post-invite h3 {
+  margin: 4px 0;
+}
+@media (max-width: 580px) {
+  .cq:has(.post) .cq-body {
+    padding-top: 4px;
+  }
+  .post-strip {
+    gap: 5px;
+    margin: 12px 0;
+  }
+  .post-strip > div {
+    font-size: 13px;
+    padding: 6px 3px;
+  }
+  .cq .post h2 {
+    font-size: 22px;
+  }
+  .cq .post-body h3 {
+    font-size: 18px;
+  }
+}

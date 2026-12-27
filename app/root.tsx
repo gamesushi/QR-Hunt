@@ -6,6 +6,7 @@ import {
   Scripts,
   ScrollRestoration,
   useNavigation,
+  useLocation,
 } from "@remix-run/react";
 import { InstallPrompt } from "~/components/InstallPrompt";
 import { LanguageSelector } from "~/components/LanguageSelector";
@@ -77,11 +78,15 @@ const themeScript = `
 `;
 
 export default function App() {
+  const path = useLocation().pathname.replace(/\/$/, "");
+  const city = ["/city", "/studio", "/visit"].includes(path);
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={city ? "zh-CN" : "en"} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+        <meta name="viewport" content={["/studio","/visit"].includes(path)
+          ? "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+          : "width=device-width, initial-scale=1.0, maximum-scale=1.0"} />
         <Meta />
         <Links />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -122,15 +127,15 @@ export default function App() {
         `}</style>
       </head>
       <body>
-        <I18nProvider>
+        <I18nProvider manageDocumentLanguage={!city}>
           <ToastProvider>
             <GlobalLoadingIndicator />
             <Outlet />
-            <div className="global-controls">
+            {!city && <div className="global-controls">
               <LanguageSelector />
               <ThemeToggle />
-            </div>
-            <InstallPrompt />
+            </div>}
+            {!city && <InstallPrompt />}
           </ToastProvider>
         </I18nProvider>
         <ScrollRestoration />

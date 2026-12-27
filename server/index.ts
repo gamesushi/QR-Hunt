@@ -157,7 +157,6 @@ async function start() {
     await fastify.listen({ port, host });
     console.log(`🎯 QR Hunt v${APP_VERSION}`);
     console.log(`🚀 Server running at http://${host}:${port}`);
-    console.log(`🔐 Admin code: ${process.env.ADMIN_CODE || "admin123"}`);
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);

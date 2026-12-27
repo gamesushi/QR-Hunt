@@ -18,7 +18,8 @@ describe("i18n", () => {
       expect(supportedLanguages).toContain("en");
       expect(supportedLanguages).toContain("fr");
       expect(supportedLanguages).toContain("pt");
-      expect(supportedLanguages.length).toBe(3);
+      expect(supportedLanguages).toContain("zh");
+      expect(supportedLanguages.length).toBe(4);
     });
 
     it("should export default language as English", async () => {

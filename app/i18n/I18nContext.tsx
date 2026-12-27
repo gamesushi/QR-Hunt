@@ -20,9 +20,10 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 interface I18nProviderProps {
   children: ReactNode;
   initialLanguage?: Language;
+  manageDocumentLanguage?: boolean;
 }
 
-export function I18nProvider({ children, initialLanguage }: I18nProviderProps) {
+export function I18nProvider({ children, initialLanguage, manageDocumentLanguage = true }: I18nProviderProps) {
   const [language, setLanguageState] = useState<Language>(initialLanguage ?? defaultLanguage);
   const [isHydrated, setIsHydrated] = useState(false);
 
@@ -37,10 +38,10 @@ export function I18nProvider({ children, initialLanguage }: I18nProviderProps) {
 
   // Update document lang attribute when language changes
   useEffect(() => {
-    if (typeof document !== "undefined" && isHydrated) {
+    if (manageDocumentLanguage && typeof document !== "undefined" && isHydrated) {
       document.documentElement.lang = language;
     }
-  }, [language, isHydrated]);
+  }, [language, isHydrated, manageDocumentLanguage]);
 
   const setLanguage = useCallback((lang: Language) => {
     if (!supportedLanguages.includes(lang)) {
