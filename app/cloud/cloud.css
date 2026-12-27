@@ -1,0 +1,74 @@
+.vs.vs-gate {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  padding: 28px 18px;
+  box-sizing: border-box;
+}
+.vs-gate section {
+  width: min(100%, 420px);
+  padding: 22px;
+  border-radius: 26px;
+  background: white;
+  box-shadow: 0 15px 60px #1938310d;
+  border: 1px solid var(--line);
+}
+.vs-gate header,
+.vs-cloud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vs-gate header {
+  margin: 0 0 18px;
+}
+.vs-gate .vs-cover {
+  aspect-ratio: 2.4;
+  min-height: 140px;
+}
+.vs-gate h1 {
+  font-size: 23px;
+  letter-spacing: 0.03em;
+}
+.vs-gate form {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+.vs-gate form input[name="code"] {
+  font-size: 16px;
+  margin-top: 8px;
+}
+.vs-gate form button {
+  min-height: 48px;
+  font-size: 16px;
+}
+.vs-gate a {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+  padding: 6px;
+}
+.vs-gate p[role="alert"] {
+  color: #983c20;
+}
+.vs-cloud {
+  padding: 5px clamp(14px, 2.8vw, 48px);
+  background: var(--tint);
+  font-size: 13px;
+  color: var(--accent);
+}
+.vs-cloud span {
+  margin-right: auto;
+}
+.vs-cloud button {
+  flex: none;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+.vs-release .vs-row {
+  flex-wrap: wrap;
+}

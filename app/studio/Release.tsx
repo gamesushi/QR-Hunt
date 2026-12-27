@@ -45,7 +45,17 @@ async function kit(r: Entry) {
   }
   download(await zip.generateAsync({ type: "blob" }), "venue-" + r.id + ".zip");
 }
-export function Release({ plan, lang, ready }: { plan: Project; lang: Lang; ready: boolean }) {
+export function Release({
+  plan,
+  lang,
+  ready,
+  cloud = false,
+}: {
+  cloud?: boolean;
+  plan: Project;
+  lang: Lang;
+  ready: boolean;
+}) {
   const t = (zh: string, ja: string) => (lang === "zh" ? zh : ja);
   const [code, setCode] = useState("");
   const [entries, setEntries] = useState<Entry[]>();
@@ -54,11 +64,14 @@ export function Release({ plan, lang, ready }: { plan: Project; lang: Lang; read
   async function run(operation: "list" | "publish" | "remove", id = "") {
     setBusy(true);
     setStatus("");
-    const route = "/api/v1/studio/releases";
-    const headers = { "x-admin-code": code, "content-type": "application/json" };
+    const route = cloud ? "/api/studio?kind=releases" : "/api/v1/studio/releases";
+    const headers: Record<string, string> = {
+      ...(cloud ? {} : { "x-admin-code": code }),
+      "content-type": "application/json",
+    };
     try {
       if (operation !== "list") {
-        const res = await fetch(route + (id ? "/" + id : ""), {
+        const res = await fetch(route + (id ? (cloud ? "&id=" : "/") + id : ""), {
           method: id ? "DELETE" : "POST",
           headers,
           body: JSON.stringify(id ? {} : plan),
@@ -76,7 +89,11 @@ export function Release({ plan, lang, ready }: { plan: Project; lang: Lang; read
           )
         );
     } catch {
-      setStatus(t("操作失败，请检查管理码、网络与表单。", "管理コード、通信、入力内容を確認してください。"));
+      setStatus(
+        cloud
+          ? t("操作失败，请检查网络或重新登录。", "通信またはログイン状態を確認してください。")
+          : t("操作失败，请检查管理码、网络与表单。", "管理コード、通信、入力内容を確認してください。")
+      );
     } finally {
       setBusy(false);
     }
@@ -90,22 +107,28 @@ export function Release({ plan, lang, ready }: { plan: Project; lang: Lang; read
           "公開ごとに来場者用URLを発行します。ログイン不要。開始用QRとステージ用QRは別です。"
         )}
       </p>
-      <label>
-        {t("平台管理码", "管理コード")}
-        <input
-          type="password"
-          value={code}
-          onChange={(e) => {
-            setCode(e.target.value);
-            setEntries(undefined);
-          }}
-        />
-      </label>
+      {!cloud && (
+        <label>
+          {t("平台管理码", "管理コード")}
+          <input
+            type="password"
+            value={code}
+            onChange={(e) => {
+              setCode(e.target.value);
+              setEntries(undefined);
+            }}
+          />
+        </label>
+      )}
       <div className="vs-row">
-        <button disabled={!code || busy} onClick={() => run("list")}>
+        <button disabled={(!cloud && !code) || busy} onClick={() => run("list")}>
           {t("查看已发布版本", "公開一覧")}
         </button>
-        <button className="vs-primary" disabled={!ready || !code || busy} onClick={() => run("publish")}>
+        <button
+          className="vs-primary"
+          disabled={!ready || (!cloud && !code) || busy}
+          onClick={() => run("publish")}
+        >
           {t("确认发布新版本", "新しい版を公開")}
         </button>
       </div>
@@ -152,6 +175,18 @@ export function Release({ plan, lang, ready }: { plan: Project; lang: Lang; read
             <a target="_blank" rel="noreferrer" href={link(r.id, lang)}>
               {t("游客链接", "参加URL")} ↗
             </a>
+            {cloud && (
+              <button
+                onClick={() =>
+                  navigator.clipboard.writeText(link(r.id, lang)).then(
+                    () => setStatus(t("链接已复制", "URLをコピーしました")),
+                    () => setStatus(t("请长按游客链接复制", "参加URLを長押ししてコピーしてください"))
+                  )
+                }
+              >
+                {t("复制链接", "URLコピー")}
+              </button>
+            )}
             <button onClick={() => kit(r).catch(() => setStatus(t("下载失败", "ダウンロード失敗")))}>
               {t("下载码包", "QR一括保存")}
             </button>

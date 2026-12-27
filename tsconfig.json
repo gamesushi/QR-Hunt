@@ -21,6 +21,7 @@
     "types": ["node", "vite/client"]
   },
   "include": [
+    "api/**/*.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
     "server/**/*.ts",

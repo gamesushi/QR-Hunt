@@ -19,16 +19,24 @@ import "~/studio/studio.css";
 
 export const meta = () => [{ title: "街巡 Studio · 场馆与村镇谜题编辑器" }];
 type Modal = "projects" | "settings" | "publish" | "preview" | "check";
-type Shelf = { projects: Project[]; selected: number };
+export type Shelf = { projects: Project[]; selected: number };
 const key = "machi-studio-1";
 const fresh = (): Shelf => ({ projects: templates(), selected: 0 });
 const number = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function Studio() {
+  return <StudioEditor />;
+}
+
+type Cloud = {
+  shelf: Shelf | null;
+  controls: (shelf: Shelf, lang: Lang) => React.ReactNode;
+};
+export function StudioEditor({ cloud }: { cloud?: Cloud }) {
   const [query, setQuery] = useSearchParams();
   const lang: Lang = query.get("lang") === "ja" ? "ja" : "zh";
   const t = (zh: string, ja: string) => (lang === "zh" ? zh : ja);
-  const [shelf, save] = useState<Shelf>(fresh);
+  const [shelf, save] = useState<Shelf>(() => cloud?.shelf ?? fresh());
   const [loaded, load] = useState(false);
   const [saved, setSaved] = useState(true);
   const [index, select] = useState(0);
@@ -57,7 +65,11 @@ export default function Studio() {
     choice: t("单项选择", "選択式"),
     qr: t("点位扫码", "QR認証"),
   };
-  const levels = { normal: t("标准", "標準"), hard: t("进阶", "上級"), expert: t("挑战", "難問") };
+  const levels = {
+    normal: t("标准", "標準"),
+    hard: t("进阶", "上級"),
+    expert: t("挑战", "難問"),
+  };
   const fields: Record<string, string> = {
     title: t("标题", "タイトル"),
     venue: town ? t("地区 / 主办方", "地域・主催者") : t("场馆", "施設"),
@@ -74,7 +86,7 @@ export default function Studio() {
     finish: t("通关说明", "クリア案内"),
   };
   useEffect(() => {
-    if (initialized.current) return;
+    if (cloud || initialized.current) return;
     initialized.current = true;
     try {
       const raw = localStorage.getItem(key);
@@ -99,7 +111,7 @@ export default function Studio() {
     } catch {
       setSaved(false);
     }
-  }, [setQuery, lang]);
+  }, [setQuery, lang, cloud]);
   useEffect(() => {
     if (!loaded) return;
     try {
@@ -166,7 +178,9 @@ export default function Studio() {
     refresh((n) => n + 1);
   }
   function change(patch: Partial<Step>) {
-    update({ steps: plan.steps.map((s, i) => (i === index ? { ...s, ...patch } : s)) });
+    update({
+      steps: plan.steps.map((s, i) => (i === index ? { ...s, ...patch } : s)),
+    });
   }
   function choose(i: number) {
     save({ ...shelf, selected: i });
@@ -181,7 +195,7 @@ export default function Studio() {
   function removeProject(i: number) {
     if (
       !window.confirm(
-        t("删除本机草稿？已发布版本不受影响。", "端末の下書きを削除しますか？公開済みの版には影響しません。")
+        t("删除此草稿？已发布版本不受影响。", "この下書きを削除しますか？公開済みの版には影響しません。")
       )
     )
       return;
@@ -191,7 +205,10 @@ export default function Studio() {
     resetProject();
   }
   function editSteps(action: "add" | "copy" | "up" | "down" | "delete", from = index) {
-    const steps: Step[] = plan.steps.map((s, i) => ({ ...s, stamp: s.stamp ?? i }));
+    const steps: Step[] = plan.steps.map((s, i) => ({
+      ...s,
+      stamp: s.stamp ?? i,
+    }));
     let next = from;
     if (action === "delete") {
       if (steps.length === 1 || !window.confirm(t("确定删除这一关？", "このステージを削除しますか？")))
@@ -279,7 +296,7 @@ export default function Studio() {
     town: t("村镇振兴", "地域活性化"),
   };
   const typeName = (p: Project) => names[p.type];
-  const saveNote = (
+  const saveNote = cloud ? null : (
     <span className={saved ? "vs-save" : "vs-alert"}>
       {saved ? t("已保存到本机", "端末に保存済み") : t("保存失败，请导出", "保存失敗・要エクスポート")}
     </span>
@@ -367,6 +384,7 @@ export default function Studio() {
           </button>
         </div>
       </header>
+      {cloud?.controls(shelf, lang)}
       <div className="vs-work">
         <aside className="vs-rail">
           <div className="vs-cover">
@@ -515,7 +533,11 @@ export default function Studio() {
                   <select
                     aria-label={t("难度", "難易度")}
                     value={step.difficulty}
-                    onChange={(e) => change({ difficulty: e.target.value as Step["difficulty"] })}
+                    onChange={(e) =>
+                      change({
+                        difficulty: e.target.value as Step["difficulty"],
+                      })
+                    }
                   >
                     {Object.entries(levels).map(([k, v]) => (
                       <option key={k} value={k}>
@@ -740,7 +762,9 @@ export default function Studio() {
         {modal === "projects" && (
           <>
             <div className="vs-row vs-heading">
-              <h2>{t("本机项目", "この端末のプロジェクト")}</h2>
+              <h2>
+                {cloud ? t("云端项目", "クラウドのプロジェクト") : t("本机项目", "この端末のプロジェクト")}
+              </h2>
               {exportAction}
             </div>
             {shelf.projects.map((p, i) => (
@@ -787,7 +811,13 @@ export default function Studio() {
                 <button
                   key={p.type}
                   onClick={() => {
-                    add({ ...p, venue: pair(), title: pair(), finish: pair(), steps: [emptyStep()] });
+                    add({
+                      ...p,
+                      venue: pair(),
+                      title: pair(),
+                      finish: pair(),
+                      steps: [emptyStep()],
+                    });
                     show("settings");
                   }}
                 >
@@ -814,10 +844,16 @@ export default function Studio() {
             {!!issueCount && (
               <button className="vs-item" onClick={() => show("check")}>
                 <Icon name="shield" />
-                {t("查看待修改项", "修正箇所を確認")} ({issueCount})<Icon name="next" />
+                {t("查看待修改项", "修正箇所を確認")} ({issueCount})
+                <Icon name="next" />
               </button>
             )}
-            <Release lang={lang} plan={plan} ready={!issueCount && projectSchema.safeParse(plan).success} />
+            <Release
+              cloud={!!cloud}
+              lang={lang}
+              plan={plan}
+              ready={!issueCount && projectSchema.safeParse(plan).success}
+            />
           </>
         )}
       </dialog>

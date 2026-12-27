@@ -7,14 +7,18 @@ export const meta = () => [{ title: "街巡 · Venue Quest" }];
 type ResponseData = { visit: Visit; journal: Journal; token: string };
 async function request(id: string, payload: object) {
   const key = "visit-" + id;
-  const response = await fetch("/api/v1/studio/visit/" + encodeURIComponent(id), {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      authorization: "Bearer " + (localStorage.getItem(key) || ""),
-    },
-    body: JSON.stringify(payload),
-  });
+  const response = await fetch(
+    (import.meta.env.VITE_STUDIO_CLOUD ? "/api/studio?kind=visit&id=" : "/api/v1/studio/visit/") +
+      encodeURIComponent(id),
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: "Bearer " + (localStorage.getItem(key) || ""),
+      },
+      body: JSON.stringify(payload),
+    }
+  );
   if (!response.ok) throw new Error(String(response.status));
   const data: ResponseData = await response.json();
   localStorage.setItem(key, data.token);
@@ -67,7 +71,11 @@ export default function VisitPage() {
             lang={lang}
             submit={async (value) => {
               try {
-                const next = await request(id, { action: "submit", index: data.visit.index, value });
+                const next = await request(id, {
+                  action: "submit",
+                  index: data.visit.index,
+                  value,
+                });
                 set(next);
                 fail(false);
                 window.scrollTo(0, 0);
