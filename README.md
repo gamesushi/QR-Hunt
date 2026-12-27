@@ -2,6 +2,10 @@
 
 ## 街巡 · 中日双语解谜
 
+[在线试玩](https://gamesushi.github.io/QR-Hunt/) · [Vercel 镜像](https://machi-quest-play.vercel.app/)
+
+Vercel 读取 `vercel.json`，只发布 `dist/playtest`。更新 GitHub Pages 时，将试玩构建产物 `index.html` 同步到 `gh-pages` 分支根目录，并保留 `.nojekyll`。
+
 - 玩家试玩版可用 `npm run build:play` 生成 `dist/playtest/index.html`。把这一个文件放在静态网站根目录即可发布，也可下载到电脑用浏览器打开。三条虚构路线均可独立完成，进度保存在当前浏览器中。静态版包含示范题答案，适用于体验和演示，不用于正式竞赛或发奖。
 - [场馆与村镇工作台](docs/venue-studio.md) 使用 `/studio` 入口。现场活动、点位扫码和统计需要运行完整的 Node.js 服务及 SQLite 数据库。
 - [城市组队赛](docs/city-hunt-pilot.md) 使用 `/city` 入口。
